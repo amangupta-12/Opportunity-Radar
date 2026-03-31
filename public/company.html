@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Dashboard – Opportunity Radar</title>
+    <meta name="description" content="Manage your internship listings on Opportunity Radar." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="company.css" />
+</head>
+
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header class="co-header">
+        <div class="co-brand">
+            <div class="co-brand-icon">🎯</div>
+            <div>
+                <div class="co-brand-name">Opportunity Radar</div>
+                <div class="co-brand-sub">Company Dashboard</div>
+            </div>
+        </div>
+        <div class="co-header-right">
+            <div class="co-user-badge">
+                <div class="co-user-avatar" id="userAvatar">?</div>
+                <span id="userDisplayName">Loading…</span>
+            </div>
+            <button class="btn-dark" id="darkToggle" title="Toggle dark mode">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
+            <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </header>
+
+    <main class="co-main">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner" id="welcomeBanner">
+            <div>
+                <div class="welcome-title" id="welcomeTitle">Welcome!</div>
+                <div class="welcome-sub" id="welcomeSub">Manage your internship and placement listings below.</div>
+                <div class="welcome-date">📅 Session: <span id="sessionDate"></span></div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="co-stats">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📋</div>
+                <div class="stat-value" id="coStatTotal">—</div>
+                <div class="stat-label">Total Posted</div>
+            </div>
+            <div class="stat-card stat-active">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="coStatActive">—</div>
+                <div class="stat-label">Active Listings</div>
+            </div>
+            <div class="stat-card stat-interest">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="coStatInterest">—</div>
+                <div class="stat-label">Total Interest</div>
+            </div>
+        </div>
+
+        <!-- Post New Opportunity -->
+        <section class="card post-section" aria-label="Post New Opportunity">
+            <div class="post-header">
+                <span>📢</span>
+                <h2 class="section-title">Post New Opportunity</h2>
+            </div>
+            <form id="postForm" class="post-form" novalidate>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="pTitle">Job Title *</label>
+                        <input type="text" id="pTitle" placeholder="e.g. Frontend Developer Intern" required />
+                    </div>
+                    <div class="form-field">
+                        <label for="pCompany">Company Name *</label>
+                        <input type="text" id="pCompany" placeholder="Your company name" required readonly />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="pDeadline">Application Deadline *</label>
+                        <input type="date" id="pDeadline" required />
+                    </div>
+                    <div class="form-field">
+                        <label for="pBranch">Eligible Branch *</label>
+                        <select id="pBranch" required>
+                            <option value="">Select Branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="IT">IT</option>
+                            <option value="All">All Branches</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="pYear">Eligible Year *</label>
+                        <select id="pYear" required>
+                            <option value="">Select Year</option>
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                            <option value="All">All Years</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="postMsg" class="form-msg hidden"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary" id="postBtn">
+                        <span class="btn-text">📢 Post Opportunity</span>
+                        <span class="btn-loader hidden">Posting…</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- My Listings -->
+        <section class="listings-section" aria-label="My Listings">
+            <div class="listings-header">
+                <h2 class="section-title">📋 My Listings</h2>
+                <span class="results-count" id="listingsCount"></span>
+            </div>
+            <div id="listingsGrid" class="listings-grid">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading your listings…</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="co-footer">
+        🎯 <strong>Opportunity Radar</strong> — Company Portal · Post responsibly, hire the best.
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="company.js"></script>
+</body>
+
+</html>

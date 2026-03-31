@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Opportunity Radar</title>
+    <meta name="description" content="Sign in to Opportunity Radar as a student or company." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+    <div class="bg-gradient"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="login-wrapper">
+
+        <!-- Brand -->
+        <div class="login-brand">
+            <span class="brand-icon">🎯</span>
+            <div>
+                <h1 class="brand-name">Opportunity Radar</h1>
+                <p class="brand-tag">Track. Decide. Apply.</p>
+            </div>
+        </div>
+
+        <!-- Auth Card -->
+        <div class="auth-card">
+
+            <!-- Role Switcher -->
+            <div class="role-switcher">
+                <button class="role-btn active" id="roleStudent" data-role="student">
+                    <span class="role-icon">🎓</span> Student
+                </button>
+                <button class="role-btn" id="roleCompany" data-role="company">
+                    <span class="role-icon">🏢</span> Company
+                </button>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="tab-switcher">
+                <button class="tab-btn active" id="tabLogin" data-tab="login">Sign In</button>
+                <button class="tab-btn" id="tabRegister" data-tab="register">Create Account</button>
+            </div>
+
+            <!-- Role label -->
+            <div class="role-label" id="roleLabel">
+                <span id="roleLabelIcon">🎓</span>
+                <span id="roleLabelText">Student Portal</span>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="auth-form active-form" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"
+                            required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="loginPassword" placeholder="Enter your password"
+                            autocomplete="current-password" required />
+                        <button type="button" class="toggle-pw" id="toggleLoginPw" title="Show password">👁️</button>
+                    </div>
+                </div>
+                <div id="loginMsg" class="auth-msg hidden"></div>
+                <button type="submit" class="btn-submit" id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader hidden">Signing in…</span>
+                </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="regName" id="regNameLabel">Full Name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="regName" placeholder="Your full name" autocomplete="name" required />
+                    </div>
+                </div>
+                <!-- Company Name (shown only for company role) -->
+                <div class="form-group" id="companyNameGroup" style="display:none;">
+                    <label for="regCompanyName">Company Name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🏢</span>
+                        <input type="text" id="regCompanyName" placeholder="e.g. Google, TCS, Infosys" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="regPassword" placeholder="Min. 6 characters"
+                            autocomplete="new-password" required />
+                        <button type="button" class="toggle-pw" id="toggleRegPw" title="Show password">👁️</button>
+                    </div>
+                </div>
+                <div id="registerMsg" class="auth-msg hidden"></div>
+                <button type="submit" class="btn-submit" id="registerBtn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader hidden">Creating…</span>
+                </button>
+            </form>
+
+        </div><!-- /auth-card -->
+
+        <p class="login-footer">
+            Secure authentication · JWT encrypted · Your data is safe
+        </p>
+
+    </div><!-- /login-wrapper -->
+
+    <script src="login.js"></script>
+</body>
+
+</html>

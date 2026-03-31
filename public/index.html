@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunity Radar – Student Dashboard</title>
+  <meta name="description"
+    content="Track, filter, and apply for top internships and placements with Opportunity Radar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <div class="brand-logo"><span class="logo-icon">🎯</span></div>
+        <div class="brand-text">
+          <h1 class="brand-title">Opportunity Radar</h1>
+          <p class="brand-tagline">Track. Decide. Apply.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="live-badge">● LIVE</span>
+        <div class="student-badge" id="studentBadge">
+          <span class="student-avatar" id="studentAvatar">?</span>
+          <span id="studentName" class="student-name-text"></span>
+        </div>
+        <button id="darkModeToggle" class="btn-icon" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <button id="logoutBtn" class="btn-logout-hdr" title="Sign out">🚪</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+
+    <!-- STUDENT PREFERENCES -->
+    <section class="preferences-panel card">
+      <div class="panel-header">
+        <h2 class="section-title">🎓 Student Preferences</h2>
+        <span class="panel-subtitle">Personalise your recommendations</span>
+      </div>
+      <div class="preferences-form">
+        <div class="form-field">
+          <label for="prefBranch">Your Branch</label>
+          <select id="prefBranch">
+            <option value="">— Select Branch —</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="ME">ME</option>
+            <option value="CE">CE</option>
+            <option value="EEE">EEE</option>
+            <option value="IT">IT</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="prefYear">Current Year</label>
+          <select id="prefYear">
+            <option value="">— Select Year —</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+          </select>
+        </div>
+        <button id="applyPreferences" class="btn btn-primary">Apply Preferences</button>
+      </div>
+      <div id="prefBadge" class="pref-badge hidden"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="analytics">
+      <h2 class="section-title">📊 Analytics Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-value" id="statTotalVal">—</div>
+          <div class="stat-label">Total Opportunities</div>
+        </div>
+        <div class="stat-card stat-active">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="statActiveVal">—</div>
+          <div class="stat-label">Active Opportunities</div>
+        </div>
+        <div class="stat-card stat-urgent">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-value" id="statExpiringVal">—</div>
+          <div class="stat-label">Expiring Soon</div>
+        </div>
+        <div class="stat-card stat-interest">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="statInterestVal">—</div>
+          <div class="stat-label">Total Interest</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters-bar card">
+      <div class="filters-left">
+        <div class="form-field">
+          <label for="filterBranch">Branch</label>
+          <select id="filterBranch">
+            <option value="">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="ME">ME</option>
+            <option value="CE">CE</option>
+            <option value="EEE">EEE</option>
+            <option value="IT">IT</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="filterYear">Year</label>
+          <select id="filterYear">
+            <option value="">All Years</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="filterActive" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Only Active</span>
+        </label>
+      </div>
+      <div class="filters-right">
+        <div class="form-field">
+          <label for="sortBy">Sort By</label>
+          <select id="sortBy">
+            <option value="recommended">🎯 Recommended</option>
+            <option value="deadline">📅 Deadline</option>
+            <option value="popularity">🔥 Popularity</option>
+          </select>
+        </div>
+        <button id="refreshBtn" class="btn btn-outline btn-sm">↺ Refresh</button>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section class="opportunities-section">
+      <div class="opportunities-header">
+        <h2 class="section-title">💼 Opportunities</h2>
+        <span class="results-count" id="resultsCount"></span>
+      </div>
+      <div id="opportunitiesGrid" class="opportunities-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading opportunities…</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>🎯 <strong>Opportunity Radar</strong> — Smart Internship & Placement Management</p>
+      <p class="footer-sub">Built for students. Powered by data.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
